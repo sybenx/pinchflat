@@ -16,7 +16,7 @@ defmodule PinchflatWeb.Api.SourceController do
   alias Pinchflat.Downloading.DownloadingHelpers
 
   @create_fields ~w(original_url media_profile_id custom_name download_cutoff_date index_frequency_minutes enabled)
-  @update_fields ~w(custom_name download_cutoff_date index_frequency_minutes enabled)
+  @update_fields ~w(custom_name download_cutoff_date index_frequency_minutes enabled media_profile_id)
 
   def index(conn, _params) do
     sources =

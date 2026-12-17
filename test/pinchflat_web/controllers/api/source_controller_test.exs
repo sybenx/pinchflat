@@ -77,6 +77,17 @@ defmodule PinchflatWeb.Api.SourceControllerTest do
   end
 
   describe "update" do
+    test "moves the source to another media profile (new downloads use it)", %{authed: conn} do
+      source = source_fixture()
+      other = media_profile_fixture(%{name: "Tube archive", preferred_resolution: "480p"})
+
+      conn = patch(conn, ~p"/api/sources/#{source.id}", %{media_profile_id: other.id})
+
+      assert %{"data" => %{"media_profile_id" => id}} = json_response(conn, 200)
+      assert id == other.id
+      assert Repo.reload!(source).media_profile_id == other.id
+    end
+
     test "changes the cutoff date and queues newly pending media", %{authed: conn} do
       source = source_fixture(download_cutoff_date: ~D[2025-01-01])
       media_item = media_item_fixture(source_id: source.id, media_filepath: nil, uploaded_at: ~U[2024-06-01 00:00:00Z])
